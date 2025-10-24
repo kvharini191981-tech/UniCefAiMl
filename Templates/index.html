@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UNICEF Literacy Query</title>
+</head>
+<body>
+    <h1>UNICEF Literacy Data Assistant</h1>
+    <p>Ask a question about UNICEF literacy data, e.g., "Top 5 countries with highest literacy rate".</p>
+    
+    <form method="POST">
+        <input type="text" name="query" size="60" placeholder="e.g. Top 5 countries with highest literacy rate">
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if query %}
+        <h3>Your Query: "{{ query }}"</h3>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;"><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <table border="1">
+            <thead>
+                <tr>
+                    {% for col in result[0].keys() %}
+                        <th>{{ col.replace('_', ' ').title() }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in result %}
+                    <tr>
+                        {% for val in row.values() %}
+                            <td>{{ val }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>
